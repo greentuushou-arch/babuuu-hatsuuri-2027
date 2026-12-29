@@ -57,6 +57,19 @@ main{position:relative;max-width:650px;margin:0 auto;background:var(--cream);ove
 .hop.b{animation-delay:.35s}.hop.c{animation-delay:.7s}.hop.d{animation-delay:1.05s}
 @keyframes hop{0%,16%,100%{transform:none}3%{transform:scale(1.05,.93)}8%{transform:translateY(-15%) rotate(3deg)}13%{transform:scale(1.03,.96)}}
 
+/* 楽天 新春ポイントアップ祭 */
+.pu{background:#fff;text-align:center}.pu .bn img{width:100%}
+.pu .in{padding:7cqw 4cqw 8cqw}
+.pu h2{font-size:clamp(22px,6.3cqw,40px)}
+.pu .pt{font-size:33cqw;margin:.1em 0 .1em}.pu .pt i{font-size:.27em}.pu .pt em{font-size:.42em}
+.pu .ld{font-weight:700;font-size:clamp(16px,4.4cqw,24px);line-height:1.55;word-break:auto-phrase}
+.eg{display:grid;grid-template-columns:repeat(3,1fr);gap:2.6cqw;margin:4.5cqw 0 5cqw}
+.eg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid var(--yellow);transition:translate .2s}.eg a:hover img{translate:0 -5px}
+.eg a:first-child img{padding:10%}
+.eg b{display:block;font-weight:700;font-size:max(14px,3.8cqw);line-height:1.4;margin-top:9px}.eg span{display:block;font-size:max(14px,3.3cqw);line-height:1.4;letter-spacing:-.04em}
+.pu .btn{background:var(--red);font-size:clamp(18px,5cqw,26px);padding:18px 4px;border-radius:99px}.pu .btn:hover{background:#ad2514}
+.pu .note{margin-top:14px;text-wrap:wrap}
+
 /* 入口 = お年玉袋 */
 .otoshi{background:var(--yellow);padding:8.5cqw 4cqw 9.5cqw;text-align:center;color:#35261d}
 .otoshi h2{margin-bottom:6cqw}
@@ -200,6 +213,15 @@ footer li{list-style:none;padding-left:1.1em;text-indent:-1.1em;margin-bottom:5p
   <canvas id="fx" aria-hidden="true"></canvas>
 </header>
 
+<section class="pu" data-until="2027-01-04T00:00">
+<a class="bn" href="https://event.rakuten.co.jp/newyear/campaign/pointup/" target="_blank" rel="noopener"><img src="img/pointup.jpg" width="1080" height="210" alt="楽天 新春ポイントアップ祭 全ショップ対象 エントリーでポイント最大43.5倍 2027年1月1日（金）00:00〜1月3日（日）23:59"></a>
+<div class="in"><h2><span class="nw">エントリーして</span><span class="nw">45,000円以上で</span></h2>
+<p class="pt"><i>ポイント</i><b>7</b><em>倍</em></p>
+<p class="ld">ベビーカーやチャイルドシートなら、<span class="nw">1点でも届きます。</span></p>
+<div class="eg"><a href="https://item.rakuten.co.jp/babuuu/bgoods-00509/" target="_blank" rel="noopener"><img src="img/bgoods-00509.jpg" width="640" height="640" loading="lazy" alt=""><b>ルーチェ フリー</b><span>ベビーカー</span></a><a href="https://item.rakuten.co.jp/babuuu/bgoods-00131/?variantId=bgoods-00131" target="_blank" rel="noopener"><img src="img/bgoods-00131.jpg" width="640" height="640" loading="lazy" alt=""><b>ザ・エス</b><span>チャイルドシート</span></a><a href="https://item.rakuten.co.jp/babuuu/bgoods-00389/" target="_blank" rel="noopener"><img src="img/bgoods-00389.jpg" width="640" height="640" loading="lazy" alt=""><b>コンフォ</b><span>抱っこひも</span></a></div>
+<a class="btn" href="https://event.rakuten.co.jp/newyear/campaign/pointup/" target="_blank" rel="noopener">お買い物の前にエントリーする</a>
+<p class="note">1月1日（金）0:00〜3日（日）23:59の、楽天市場でのお買い物合計（税込・クーポン利用後）が対象です。7倍には通常の1倍を含みます。特典は5,000ポイントまで。</p></div>
+</section>
 <section class="otoshi"><h2>babuuu.からのお年玉</h2>
 <nav class="tiles" aria-label="セールの内容">
 <a href="#price"><span class="fl">お買い上げ<br>金額で<svg viewBox="1485 281 90 90" aria-hidden="true"><use href="#fy"/></svg></span><span class="up">最大</span><span class="v"><span class="off"><b>2,000</b><span><i class="y">円</i><i class="o">OFF</i></span></span></span><span class="dn">クーポン</span><span class="go">見てみる</span></a>
@@ -229,6 +251,7 @@ footer li{list-style:none;padding-left:1.1em;text-indent:-1.1em;margin-bottom:5p
 <script>
 (function(){
   var q=new URLSearchParams(location.search).get('now'),now=q?new Date(q+'+09:00'):new Date();
+  document.querySelectorAll('[data-until]').forEach(function(e){e.hidden=now>=new Date(e.dataset.until+':00+09:00')});
   if(now>=new Date('2027-01-06T00:00:00+09:00')){document.body.classList.add('ended');document.getElementById('over').hidden=false;
     document.querySelectorAll('[data-c]').forEach(function(a){a.removeAttribute('href')})}
   var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
